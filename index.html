@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0b12" />
+    <meta
+      name="description"
+      content="DSP Тайные Санта — общее лобби, пожелания участников и розыгрыш подарков на сервере DSP."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DSP Тайные Санта" />
+    <meta property="og:description" content="Общее лобби, пожелания участников и розыгрыш подарков на сервере DSP." />
+    <meta property="og:url" content="https://dsp-server.github.io/Secret-Santa/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="DSP Тайные Санта" />
+    <meta name="twitter:description" content="Общее лобби, пожелания участников и розыгрыш подарков на сервере DSP." />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <title>DSP Тайные Санта</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-background" aria-hidden="true">
+      <span class="glow glow-one"></span>
+      <span class="glow glow-two"></span>
+      <span class="noise"></span>
+    </div>
+
+    <div class="app-shell" id="app">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="DSP Тайные Санта — на главную">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img">
+              <path d="M20 3.5 34 11v18L20 36.5 6 29V11L20 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <path d="m13 20 4.6 4.6L27.8 14.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>DSP</strong>
+            <span>Тайные Санта</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+          <button class="nav-link is-active" data-view="home" type="button">Обзор</button>
+          <button class="nav-link" data-view="lobby" type="button">Лобби</button>
+          <button class="nav-link" data-view="rules" type="button">Правила</button>
+          <button class="nav-link" data-view="profile" type="button">Профиль</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <span class="connection-pill" id="connection-pill"><span class="status-dot"></span><span id="connection-text">Подключение…</span></span>
+          <button class="avatar-button" id="header-profile" type="button" aria-label="Открыть профиль" hidden></button>
+          <button class="button button-ghost button-small" id="header-auth" type="button">Войти</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="view is-visible" id="view-home" data-view-panel>
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Секретный сезон DSP · 2026</div>
+              <h1>Подарки,<br /><em>которые находят своих.</em></h1>
+              <p class="hero-lead">
+                Общее лобби игры «Тайные Санта» на сервере DSP: соберите участников,
+                оставьте желания и запустите розыгрыш в один клик.
+              </p>
+              <div class="hero-actions" id="hero-actions">
+                <button class="button button-primary button-large" data-action="open-auth" type="button">
+                  <span>Присоединиться</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button class="button button-link" data-view-target="rules" type="button">Посмотреть правила <span>↗</span></button>
+              </div>
+              <div class="trust-row">
+                <div class="avatar-stack" id="home-avatar-stack" aria-hidden="true">
+                  <span class="mini-avatar avatar-lilac">✦</span>
+                </div>
+                <span id="home-trust-text">Пока никого нет — станьте первым</span>
+              </div>
+            </div>
+
+            <div class="hero-art" aria-label="Иллюстрация DSP Тайные Санта">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="gift-scene">
+                <span class="scene-spark spark-a">✦</span>
+                <span class="scene-spark spark-b">✦</span>
+                <span class="scene-spark spark-c">·</span>
+                <div class="gift-box gift-single"><span></span><i></i></div>
+                <div class="gift-bow"><span></span><span></span><b></b></div>
+              </div>
+              <div class="hero-art-label">
+                <span class="tiny-icon" aria-hidden="true">✦</span>
+                <span><strong>Ваш подарок уже рядом</strong><small>Откроется после розыгрыша</small></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">Как это работает</span>
+              <h2>Три шага до<br /><em>приятного сюрприза</em></h2>
+            </div>
+            <p>Всё важное — в одном спокойном месте. Никаких таблиц, пересылок и случайных спойлеров.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card feature-card-highlight">
+              <span class="feature-number">01</span>
+              <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10a2 2 0 0 1 2 2v12H5V7a2 2 0 0 1 2-2Z"/><path d="M9 3v4M15 3v4M8 11h8M8 15h5"/></svg></div>
+              <h3>Вступите в лобби</h3>
+              <p>Создайте профиль и нажмите одну кнопку — вы в общем списке участников.</p>
+              <span class="feature-arrow">→</span>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">02</span>
+              <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 13h6M8 17h3"/></svg></div>
+              <h3>Оставьте желание</h3>
+              <p>Добавьте текст, ссылки на вишлист и любую заметку для своего Секретного Санты.</p>
+              <span class="feature-arrow">→</span>
+            </article>
+            <article class="feature-card">
+              <span class="feature-number">03</span>
+              <div class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.4L20.5 9l-4.2 4.1 1 5.9-5.3-2.8-5.3 2.8 1-5.9L3.5 9l5.9-.6L12 3Z"/></svg></div>
+              <h3>Откройте сюрприз</h3>
+              <p>После розыгрыша только вы узнаете, кому готовить подарок и что он любит.</p>
+              <span class="feature-arrow">→</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-lobby" data-view-panel hidden>
+          <div class="page-heading">
+            <div>
+              <span class="section-kicker">DSP · Тайные Санта</span>
+              <h1>Лобби <em>участников</em></h1>
+              <p>Здесь собирается ваша компания. Пожелания остаются личными до момента розыгрыша.</p>
+            </div>
+            <span class="draw-state" id="draw-state"></span>
+          </div>
+          <div class="lobby-layout">
+            <div class="lobby-main">
+              <div class="panel panel-lobby">
+                <div class="panel-header">
+                  <div>
+                    <span class="panel-kicker">Список участников</span>
+                    <h2><span id="participant-count">0</span> в лобби</h2>
+                  </div>
+                  <div class="lobby-actions">
+                    <button class="button button-primary button-small" id="join-button" type="button">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                      Участвовать
+                    </button>
+                    <button class="button button-ghost button-small" id="leave-button" type="button" hidden>
+                      Выйти из лобби
+                    </button>
+                  </div>
+                </div>
+                <div class="participant-list" id="participant-list"></div>
+                <div class="empty-lobby" id="empty-lobby" hidden>
+                  <div class="empty-icon">✦</div>
+                  <h3>Лобби ждёт первого участника</h3>
+                  <p>Создайте профиль и станьте первым, кто оставит желание.</p>
+                </div>
+              </div>
+
+              <div class="panel wish-panel" id="wish-panel">
+                <div class="panel-header">
+                  <div>
+                    <span class="panel-kicker">Ваш секретный вишлист</span>
+                    <h2>Что положить под ёлку?</h2>
+                  </div>
+                  <span class="save-state" id="wish-save-state">Сохраняется на сервере</span>
+                </div>
+                <form id="wish-form">
+                  <label class="field-label" for="wish-text">Главное пожелание <span>до 500 символов</span></label>
+                  <textarea id="wish-text" maxlength="500" rows="4" placeholder="Например: люблю настольные игры, уютный свет и всё, что помогает пережить зиму..."></textarea>
+                  <p class="wish-guidance">Выбирайте адекватные подарки до 500 ₽. Не добавляйте политические, оскорбительные или материалы 18+.</p>
+                  <label class="field-label" for="wish-links">Ссылки на вишлист <span>по одной в строке</span></label>
+                  <textarea id="wish-links" rows="3" placeholder="https://...&#10;https://..."></textarea>
+                  <p class="wish-guidance">Только безопасные ссылки на товары или списки желаний; они служат ориентиром, а не обязательным заказом.</p>
+                  <label class="field-label" for="wish-notes">Дополнительные заметки <span>необязательно</span></label>
+                  <input class="text-input" id="wish-notes" type="text" maxlength="180" placeholder="Размер одежды, любимый цвет, аллергии..." />
+                  <p class="wish-guidance">Можно указать хобби, размер или аллергии. Не публикуйте адрес, пароли и другие чувствительные данные.</p>
+                  <div class="form-footer">
+                    <span class="privacy-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Получатель увидит после розыгрыша</span>
+                    <button class="button button-primary" type="submit">Сохранить пожелание</button>
+                  </div>
+                </form>
+                <div class="locked-wish" id="locked-wish" hidden>
+                  <div class="locked-icon">⌁</div>
+                  <h3 id="locked-wish-title">Сначала присоединитесь к лобби</h3>
+                  <p id="locked-wish-text">Нажмите «Участвовать», чтобы открыть форму пожеланий.</p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="lobby-sidebar">
+              <div class="panel draw-card" id="draw-card">
+                <div class="draw-card-icon">✦</div>
+                <span class="panel-kicker">Ваш результат</span>
+                <h2>Подарок<br /><em>найдёт вас</em></h2>
+                <p id="result-copy">Организатор ещё не запустил розыгрыш. Ваш получатель появится здесь.</p>
+                <div class="result-person" id="result-person" hidden></div>
+              </div>
+              <div class="panel organizer-card" id="organizer-card" hidden></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-rules" data-view-panel hidden>
+          <div class="page-heading compact-heading">
+            <div>
+              <span class="section-kicker">DSP · Важное</span>
+              <h1>Правила <em>игры</em></h1>
+              <p>Эта вкладка всегда доступна участникам. Здесь появятся правила вашего сезона.</p>
+            </div>
+          </div>
+          <div class="rules-empty panel" id="rules-content">
+            <div class="rules-mark"><span>✦</span></div>
+            <span class="panel-kicker">Правила сезона</span>
+            <h2>Загрузка правил…</h2>
+            <p>Правила загружаются с сервера.</p>
+          </div>
+        </section>
+
+        <section class="view" id="view-profile" data-view-panel hidden>
+          <div class="page-heading compact-heading">
+            <div>
+              <span class="section-kicker">DSP · Личные данные</span>
+              <h1>Ваш <em>профиль</em></h1>
+              <p>Профиль синхронизируется между устройствами через общий сервер.</p>
+            </div>
+          </div>
+          <div class="profile-layout">
+            <div class="panel profile-card" id="profile-card"></div>
+            <div class="panel security-note">
+              <div class="security-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.8 8.5 7 10 4.2-1.5 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <span class="panel-kicker">Техническая заметка</span>
+              <h2>Серверная сессия</h2>
+              <p>Пароли хранятся на сервере в виде хешей, а в браузере остаётся только токен сессии. Профиль, пожелания и розыгрыш общие для всех участников.</p>
+              <button class="button button-danger" id="logout-button" type="button">Выйти</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>DSP Тайные Санта · общее лобби</span>
+        <span>Сделано для тёплых сюрпризов <span class="footer-star">✦</span></span>
+      </footer>
+    </div>
+
+    <div class="modal-backdrop" id="auth-modal" hidden>
+      <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="modal-close" data-action="close-auth" type="button" aria-label="Закрыть">×</button>
+        <div class="auth-heading">
+          <span class="modal-mark">✦</span>
+          <span class="section-kicker">DSP · Тайные Санта</span>
+          <h2 id="auth-title">Войти в своё<br /><em>маленькое чудо</em></h2>
+          <p>Создайте профиль, чтобы попасть в лобби участников.</p>
+        </div>
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab is-active" data-auth-mode="login" type="button">Войти</button>
+          <button class="auth-tab" data-auth-mode="register" type="button">Регистрация</button>
+        </div>
+        <form class="auth-form" id="auth-form">
+          <div class="avatar-picker" id="avatar-picker" hidden>
+            <span class="field-label">Выберите аватар</span>
+            <div class="avatar-picker-row">
+              <div class="avatar-options">
+                <button class="avatar-option avatar-lilac is-selected" data-avatar="lilac" type="button">А</button>
+                <button class="avatar-option avatar-pink" data-avatar="pink" type="button">К</button>
+                <button class="avatar-option avatar-blue" data-avatar="blue" type="button">М</button>
+                <button class="avatar-option avatar-green" data-avatar="green" type="button">С</button>
+                <button class="avatar-option avatar-orange" data-avatar="orange" type="button">Д</button>
+              </div>
+              <span class="auth-avatar-preview" id="auth-avatar-preview" hidden></span>
+            </div>
+            <label class="file-picker" for="auth-avatar-file">
+              <span class="file-picker-icon">↑</span>
+              <span><strong>Загрузить свою аватарку</strong><small>PNG, JPG или WebP · до 2 МБ</small></span>
+              <input id="auth-avatar-file" type="file" accept="image/png,image/jpeg,image/webp" />
+            </label>
+          </div>
+          <div class="field-group" id="nickname-field" hidden>
+            <label class="field-label" for="auth-nickname">Никнейм</label>
+            <input class="text-input" id="auth-nickname" type="text" maxlength="24" placeholder="Как к вам обращаться?" autocomplete="nickname" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="auth-email">Email</label>
+            <input class="text-input" id="auth-email" type="email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="auth-password">Пароль</label>
+            <input class="text-input" id="auth-password" type="password" minlength="6" placeholder="Минимум 6 символов" required autocomplete="current-password" />
+          </div>
+          <div class="field-group" id="claim-code-field" hidden>
+            <label class="field-label" for="auth-claim-code">Код организатора <span>если включён на сервере</span></label>
+            <input class="text-input" id="auth-claim-code" type="text" maxlength="80" placeholder="Оставьте пустым, если не знаете" autocomplete="off" />
+          </div>
+          <button class="button button-primary button-wide" type="submit" id="auth-submit">Войти</button>
+          <div class="divider"><span>или</span></div>
+          <button class="button discord-button button-wide" id="discord-button" type="button">
+            <svg class="icon discord-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 5.3A16.8 16.8 0 0 0 15.7 4l-.5 1.1a15 15 0 0 0-6.4 0L8.3 4a16.8 16.8 0 0 0-3.8 1.3C2.1 8.5 1.5 11.6 1.8 14.7a15.4 15.4 0 0 0 4.7 2.4l1.1-1.5c-.6-.2-1.1-.5-1.6-.8l.4-.3c3.1 1.5 6.4 1.5 9.5 0 .2.1.3.2.5.3-.5.3-1 .6-1.6.8l1.1 1.5a15.4 15.4 0 0 0 4.7-2.4c.4-3.6-.6-6.7-1.1-9.4ZM8.6 13.8c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Zm6.8 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8Z"/></svg>
+            Войти через Discord <span class="oauth-badge">PKCE</span>
+          </button>
+          <details class="discord-setup">
+            <summary>Настройка входа через Discord</summary>
+            <div class="discord-setup-body">
+              <p>Если Discord пишет «Некорректный OAuth2 redirect_uri», добавьте этот адрес в <strong>Discord Developer Portal → OAuth2 → Redirects</strong> и нажмите <strong>Save Changes</strong>:</p>
+              <div class="discord-setup-uri">
+                <code id="discord-redirect-uri">https://dsp-server.github.io/Secret-Santa/</code>
+                <button type="button" class="mini-button" id="copy-discord-redirect">Скопировать</button>
+              </div>
+              <p class="discord-setup-note">Адрес должен совпадать символ в символ, включая <code>https://</code> и завершающий <code>/</code>. Client ID: <span id="discord-client-id">—</span></p>
+            </div>
+          </details>
+          <p class="auth-notice">Профиль синхронизируется через общий сервер. В браузере хранится только токен сессии.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="avatar-crop-modal" hidden>
+      <div class="modal crop-modal" role="dialog" aria-modal="true" aria-labelledby="avatar-crop-title">
+        <button class="modal-close" data-action="close-avatar-crop" type="button" aria-label="Закрыть">×</button>
+        <div class="crop-heading">
+          <span class="modal-mark">◌</span>
+          <span class="section-kicker">Настройка аватара</span>
+          <h2 id="avatar-crop-title">Кадр для профиля</h2>
+          <p>Перетащите изображение и настройте масштаб внутри круга.</p>
+        </div>
+        <div class="crop-stage">
+          <canvas id="avatar-crop-canvas" width="320" height="320" aria-label="Предпросмотр кадра аватара"></canvas>
+        </div>
+        <label class="crop-zoom" for="avatar-crop-zoom">
+          <span>Масштаб</span>
+          <input id="avatar-crop-zoom" type="range" min="1" max="3" step="0.01" value="1" />
+          <output id="avatar-crop-zoom-value">100%</output>
+        </label>
+        <div class="crop-actions">
+          <button class="button button-ghost" data-action="reset-avatar-crop" type="button">Сбросить</button>
+          <span class="crop-actions-spacer"></span>
+          <button class="button button-ghost" data-action="close-avatar-crop" type="button">Отмена</button>
+          <button class="button button-primary" data-action="save-avatar-crop" type="button">Сохранить кадр</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="wish-view-modal" hidden>
+      <div class="modal wish-view-modal" role="dialog" aria-modal="true" aria-labelledby="wish-view-title">
+        <button class="modal-close" data-action="close-wish-view" type="button" aria-label="Закрыть">×</button>
+        <div class="wish-view-heading">
+          <span class="modal-mark wish-view-mark">◉</span>
+          <span class="section-kicker">Просмотр организатора</span>
+          <h2 id="wish-view-title">Пожелание участника</h2>
+          <p id="wish-view-subtitle">Полная информация видна только организатору.</p>
+        </div>
+        <div id="wish-view-content"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

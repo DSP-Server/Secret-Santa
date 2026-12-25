@@ -1,0 +1,12 @@
+{
+  "name": "dsp-tayny-santa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DSP Тайные Санта — фронтенд для GitHub Pages и общий сервер лобби игры «Тайные Санта»",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
